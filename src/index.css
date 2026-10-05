@@ -254,6 +254,7 @@ body {
   height: 40px;
   cursor: pointer;
   position: relative;
+  z-index: 101;
 }
 
 .mobile-toggle span,
@@ -923,11 +924,18 @@ p {
   margin-bottom: 4px;
 }
 
-.info-card p {
+.info-card p,
+.info-link {
   margin: 0;
   font-size: 15px;
   color: var(--text-main);
   font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.info-link:hover {
+  color: var(--accent-1);
 }
 
 .contact-form {
@@ -965,6 +973,7 @@ p {
   font-size: 14px;
   outline: none;
   transition: all 0.25s;
+  width: 100%;
 }
 
 .form-group input::placeholder,

@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Magus Tech Ltd — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, animated portfolio website built with **React + TypeScript + Vite**. Features a glassmorphic design, animated aurora background, gradient accents, smooth scrolling, and a fully responsive layout.
 
-Currently, two official plugins are available:
+![Magus Tech Portfolio](https://img.shields.io/badge/status-active-success)
+![React](https://img.shields.io/badge/React-19-61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178c6)
+![Vite](https://img.shields.io/badge/Vite-7-646cff)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🎨 **Modern UI** — Glassmorphic cards, gradient accents, and animated aurora background
+- ⚡ **Blazing Fast** — Powered by Vite with HMR for instant dev feedback
+- 📱 **Fully Responsive** — Mobile-first design with a slide-in hamburger menu
+- 🎬 **Smooth Animations** — Shimmer text, floating orbs, pulse dots, fade-in cards
+- 📝 **Working Contact Form** — Opens the user's email client with pre-filled content
+- 🔗 **Clickable Contact Info** — `tel:` and `mailto:` links for phone/email
+- 🧭 **Smooth Scroll Navigation** — Navbar and footer anchor links scroll smoothly
+- 🎯 **TypeScript** — Fully typed components and props
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🚀 Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### Prerequisites
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- **Node.js** 18+ 
+- **npm** (or yarn/pnpm/bun)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/magus-portfolio.git
+cd magus-portfolio
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev

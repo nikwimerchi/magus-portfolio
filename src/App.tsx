@@ -1,6 +1,64 @@
 // src/App.tsx
 import { useState, useEffect } from 'react';
 
+// --- Project Data (Your Real Work) ---
+const projectsData = [
+  {
+    title: 'Magus Tech',
+    description: 'A comprehensive management workspace with authentication, dashboard, and real-time data processing.',
+    tags: ['TypeScript', 'React', 'Vite'],
+    liveLink: 'https://magus-tech-pi.vercel.app',
+    githubLink: 'https://github.com/nikwimerchi',
+    icon: '💼',
+    year: '2024'
+  },
+  {
+    title: 'Child Welfare Portal',
+    description: 'A centralized resource portal for child welfare workers, offering easy access to essential resources and knowledge.',
+    tags: ['TypeScript', 'React'],
+    liveLink: 'https://child-welfare-portal.vercel.app',
+    githubLink: 'https://github.com/nikwimerchi',
+    icon: '🛡️',
+    year: '2024'
+  },
+  {
+    title: 'Student Mental Health Predictor',
+    description: 'An ML-powered Streamlit dashboard that predicts depression likelihood from a student profile and reviews validation metrics.',
+    tags: ['Python', 'Streamlit', 'scikit-learn', 'Pandas'],
+    liveLink: 'https://student-mental-health-predicator.streamlit.app/',
+    githubLink: 'https://github.com/nikwimerchi/student-mental-health-predicator',
+    icon: '🧠',
+    year: '2025'
+  },
+  {
+    title: 'Saver Images',
+    description: 'A lightweight, modern web application for saving and managing images. Built with a focus on speed, responsive design, and a clean user experience.',
+    tags: ['JavaScript'],
+    liveLink: 'https://saver-images.vercel.app/',
+    githubLink: 'https://github.com/nikwimerchi',
+    icon: '💾',
+    year: '2024'
+  },
+  {
+    title: 'Amrarwanda',
+    description: 'A JavaScript-based application focused on delivering a seamless user experience with modern web technologies.',
+    tags: ['JavaScript'],
+    liveLink: '',
+    githubLink: 'https://github.com/nikwimerchi',
+    icon: '📦',
+    year: '2025'
+  },
+  {
+    title: 'Air Pollution Monitoring',
+    description: 'An air pollution monitoring tool that tracks and analyzes real-time air quality data.',
+    tags: ['Python', 'Data Analysis'],
+    liveLink: '',
+    githubLink: 'https://github.com/nikwimerchi',
+    icon: '🌍',
+    year: '2024'
+  }
+];
+
 function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,9 +71,20 @@ function App() {
 
   const closeMobile = () => setMobileOpen(false);
 
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const subject = formData.get('subject') as string;
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const message = formData.get('message') as string;
+
+    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
+    window.location.href = `mailto:hello@magustech.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+  };
+
   return (
     <>
-      {/* Aurora background */}
       <div className="aurora-bg" aria-hidden="true">
         <div className="aurora aurora-1"></div>
         <div className="aurora aurora-2"></div>
@@ -40,11 +109,7 @@ function App() {
             <a href="#contact" className="nav-cta" onClick={closeMobile}>Get In Touch</a>
           </nav>
 
-          <button
-            className="mobile-toggle"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
+          <button className="mobile-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
             <span className={mobileOpen ? 'open' : ''}></span>
           </button>
         </div>
@@ -73,13 +138,13 @@ function App() {
           </div>
           <div className="hero-stats">
             <div className="stat">
-              <span className="stat-value">5+</span>
-              <span className="stat-label">Years Experience</span>
+              <span className="stat-value">6+</span>
+              <span className="stat-label">Total Projects</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat">
-              <span className="stat-value">40+</span>
-              <span className="stat-label">Projects Shipped</span>
+              <span className="stat-value">5+</span>
+              <span className="stat-label">Years Experience</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat">
@@ -127,81 +192,44 @@ function App() {
           <div className="section-header">
             <span className="section-tag">02 — Work</span>
             <h2>Selected <span className="gradient-text">Projects</span></h2>
-            <p className="lead">A curated selection of our recent builds.</p>
+            <p className="lead">A curated selection of our recent builds, ranging from AI dashboards to full-stack portals.</p>
           </div>
 
           <div className="projects-grid">
-            <div className="project-card">
-              <div className="project-top">
-                <div className="project-icon">🛒</div>
-                <span className="project-year">2024</span>
-              </div>
-              <h3>Project Alpha</h3>
-              <p>A full-stack e-commerce platform with real-time inventory, Stripe payments, and an admin dashboard.</p>
-              <div className="tech-tags">
-                <span className="tech-tag">React</span>
-                <span className="tech-tag">Node.js</span>
-                <span className="tech-tag">MongoDB</span>
-              </div>
-              <div className="project-links">
-                <a href="#github" className="project-link">GitHub <span>↗</span></a>
-                <a href="#live" className="project-link primary-link">Live Demo <span>↗</span></a>
-              </div>
-            </div>
+            {projectsData.map((project, index) => (
+              <div className="project-card" key={index}>
+                <div className="project-top">
+                  <div className="project-icon">{project.icon}</div>
+                  <span className="project-year">{project.year}</span>
+                </div>
 
-            <div className="project-card">
-              <div className="project-top">
-                <div className="project-icon">💬</div>
-                <span className="project-year">2024</span>
-              </div>
-              <h3>Project Beta</h3>
-              <p>A real-time chat application with WebSocket integration, presence tracking, and end-to-end encryption.</p>
-              <div className="tech-tags">
-                <span className="tech-tag">Vue</span>
-                <span className="tech-tag">Firebase</span>
-                <span className="tech-tag">WebSockets</span>
-              </div>
-              <div className="project-links">
-                <a href="#github" className="project-link">GitHub <span>↗</span></a>
-                <a href="#live" className="project-link primary-link">Live Demo <span>↗</span></a>
-              </div>
-            </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
 
-            <div className="project-card">
-              <div className="project-top">
-                <div className="project-icon">📊</div>
-                <span className="project-year">2023</span>
-              </div>
-              <h3>Project Gamma</h3>
-              <p>An analytics dashboard providing actionable insights for SaaS businesses with real-time data.</p>
-              <div className="tech-tags">
-                <span className="tech-tag">Next.js</span>
-                <span className="tech-tag">TypeScript</span>
-                <span className="tech-tag">PostgreSQL</span>
-              </div>
-              <div className="project-links">
-                <a href="#github" className="project-link">GitHub <span>↗</span></a>
-                <a href="#live" className="project-link primary-link">Live Demo <span>↗</span></a>
-              </div>
-            </div>
+                <div className="tech-tags">
+                  {project.tags.map((tag, i) => (
+                    <span className="tech-tag" key={i}>{tag}</span>
+                  ))}
+                </div>
 
-            <div className="project-card">
-              <div className="project-top">
-                <div className="project-icon">🎨</div>
-                <span className="project-year">2023</span>
+                <div className="project-links">
+                  {project.githubLink && (
+                    <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="project-link">
+                      GitHub <span>↗</span>
+                    </a>
+                  )}
+                  {project.liveLink ? (
+                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="project-link primary-link">
+                      Live Demo <span>↗</span>
+                    </a>
+                  ) : (
+                    <span className="project-link disabled-link" style={{ color: 'var(--text-dim)', cursor: 'not-allowed' }}>
+                      Private Repo 🔒
+                    </span>
+                  )}
+                </div>
               </div>
-              <h3>Project Delta</h3>
-              <p>A collaborative design tool with real-time multiplayer editing and vector graphics support.</p>
-              <div className="tech-tags">
-                <span className="tech-tag">React</span>
-                <span className="tech-tag">Canvas API</span>
-                <span className="tech-tag">CRDTs</span>
-              </div>
-              <div className="project-links">
-                <a href="#github" className="project-link">GitHub <span>↗</span></a>
-                <a href="#live" className="project-link primary-link">Live Demo <span>↗</span></a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -235,22 +263,22 @@ function App() {
               </div>
             </div>
             <div className="skill-category">
-              <h3>Backend &amp; DevOps</h3>
+              <h3>Backend, Data &amp; DevOps</h3>
               <div className="skill-item">
                 <div className="skill-name"><span>Node.js / Python</span><span className="skill-pct">85%</span></div>
                 <div className="skill-bar"><div className="skill-fill" style={{ width: '85%' }}></div></div>
+              </div>
+              <div className="skill-item">
+                <div className="skill-name"><span>Streamlit / Jupyter</span><span className="skill-pct">80%</span></div>
+                <div className="skill-bar"><div className="skill-fill" style={{ width: '80%' }}></div></div>
               </div>
               <div className="skill-item">
                 <div className="skill-name"><span>PostgreSQL / MongoDB</span><span className="skill-pct">80%</span></div>
                 <div className="skill-bar"><div className="skill-fill" style={{ width: '80%' }}></div></div>
               </div>
               <div className="skill-item">
-                <div className="skill-name"><span>Docker / AWS</span><span className="skill-pct">75%</span></div>
+                <div className="skill-name"><span>Docker / AWS / Vercel</span><span className="skill-pct">75%</span></div>
                 <div className="skill-bar"><div className="skill-fill" style={{ width: '75%' }}></div></div>
-              </div>
-              <div className="skill-item">
-                <div className="skill-name"><span>CI / CD Pipelines</span><span className="skill-pct">70%</span></div>
-                <div className="skill-bar"><div className="skill-fill" style={{ width: '70%' }}></div></div>
               </div>
             </div>
           </div>
@@ -271,12 +299,12 @@ function App() {
               <div className="timeline-date">2021 — Present</div>
               <div className="timeline-content">
                 <h3>Senior Developer</h3>
-                <h4>Tech Corp</h4>
-                <p>Lead the frontend architecture for a large-scale SaaS platform. Mentored 4 junior developers and improved app performance by 40%.</p>
+                <h4>Magus Tech Ltd</h4>
+                <p>Lead the architecture and development of scalable web applications and data dashboards. Mentored junior developers and improved app performance across multiple projects.</p>
                 <div className="tech-tags" style={{ marginTop: '12px' }}>
                   <span className="tech-tag">React</span>
                   <span className="tech-tag">TypeScript</span>
-                  <span className="tech-tag">AWS</span>
+                  <span className="tech-tag">Python</span>
                 </div>
               </div>
             </div>
@@ -320,36 +348,36 @@ function App() {
                 <div className="info-icon">📞</div>
                 <div>
                   <span className="info-label">Phone</span>
-                  <p>0788231234</p>
+                  <a href="tel:0788231234" className="info-link">0788231234</a>
                 </div>
               </div>
               <div className="info-card">
                 <div className="info-icon">✉️</div>
                 <div>
                   <span className="info-label">Email</span>
-                  <p>hello@magustech.com</p>
+                  <a href="mailto:hello@magustech.com" className="info-link">hello@magustech.com</a>
                 </div>
               </div>
             </div>
 
-            <form className="contact-form" onSubmit={(e) => { e.preventDefault(); alert("Message sent!"); }}>
+            <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
-                  <label>Name</label>
-                  <input type="text" placeholder="John Doe" required />
+                  <label htmlFor="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="John Doe" required />
                 </div>
                 <div className="form-group">
-                  <label>Email</label>
-                  <input type="email" placeholder="john@example.com" required />
+                  <label htmlFor="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="john@example.com" required />
                 </div>
               </div>
               <div className="form-group">
-                <label>Subject</label>
-                <input type="text" placeholder="Project inquiry" required />
+                <label htmlFor="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="Project inquiry" required />
               </div>
               <div className="form-group">
-                <label>Message</label>
-                <textarea rows={5} placeholder="Tell us about your project..." required></textarea>
+                <label htmlFor="message">Message</label>
+                <textarea id="message" name="message" rows={5} placeholder="Tell us about your project..." required></textarea>
               </div>
               <button type="submit" className="cta-button primary" style={{ width: '100%' }}>
                 <span>Send Message</span>
