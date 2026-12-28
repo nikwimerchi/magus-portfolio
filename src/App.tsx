@@ -97,7 +97,7 @@ function App() {
         <div className="nav-container">
           <a href="#home" className="logo">
             <div className="logo-mark">MT</div>
-            <span className="logo-text">Magus Tech</span>
+            <span className="logo-text">Magus Tech Ltd </span>
           </a>
 
           <nav className={`nav-links ${mobileOpen ? 'open' : ''}`}>
